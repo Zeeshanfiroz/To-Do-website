@@ -1,0 +1,203 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif ;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #e0e5ec;
+}
+.hero{
+    background: #e0e5ec;
+    border-radius: 30px;
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 
+        20px 20px 40px #bebebe,
+        -20px -20px 40px #ffffff;
+    transition: box-shadow 0.3s ease;
+}
+.hero-heading{
+    font-size: 3rem;
+    color: #000;
+    margin-bottom: 15px;
+    text-align: center;
+}
+.hero-text{
+    font-size: 1.2rem;
+    color: #555;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.progress-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.progress-grid > div{
+    margin: 20px 0;
+    background-color: #e0e5ec;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 
+        10px 10px 20px #bebebe,
+        -10px -10px 20px #ffffff;
+    transition: box-shadow 0.3s ease;
+    text-align: center;
+}
+.progress-grid > div > h2{
+    font-size: 2rem;
+    color: #111;
+}
+.progress-grid > div > p{
+    font-size: 1.2rem;
+    color: #555;
+}
+.todo-container{
+    display: flex;
+    flex-direction: column;
+}
+.todo-form{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+.todo-input{
+    flex-grow: 3;
+    background-color: #e0e5ec;
+    font-size: 1.2rem;
+    padding: 15px 25px;
+    margin-right: 10px;
+    border: none;
+    color: #555;
+    border-radius: 15px;
+    box-shadow: inset 5px 5px 20px #bebebe,
+        inset -5px -5px 20px #ffffff;
+    outline: none;
+    transition: box-shadow 0.3s ease;
+}
+
+.todo-button{
+    flex-grow: 1;
+    padding: 15px 20px;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    width: 80px;
+    border: none;
+    color: #555;
+    background: #e0e5ec;
+    box-shadow: 
+        8px 8px 16px #bebebe,
+        -8px -8px 16px #ffffff;
+    transition: box-shadow 0.3s ease;
+}
+.todo-button:hover{
+    box-shadow: 
+        4px 4px 8px #bebebe,
+        -4px -4px 8px #ffffff;
+}
+.todo-button:active{
+    box-shadow: 
+        inset 4px 4px 8px #bebebe,
+        inset -4px -4px 8px #ffffff;
+}
+.todo-list {
+    list-style: none;
+    margin-top: 20px;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0e5ec;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    box-shadow: 6px 6px 12px #bebebe,
+                -6px -6px 12px #ffffff;
+    transition: all 0.3s ease;
+}
+
+.todo-item.completed .todo-text{
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+.todo-text {
+    flex: 1;
+    margin: 0 15px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.delete-btn {
+    background: #e0e5ec;
+    border: none;
+    font-size: 1.2rem;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 6px 6px 12px #bebebe,
+                -6px -6px 12px #ffffff;
+    color: red;
+    transition: box-shadow 0.3s ease;
+}
+
+.delete-btn:hover {
+    box-shadow: 
+        3px 3px 6px #bebebe,
+        -3px -3px 6px #ffffff;
+}
+.delete-btn:active {
+    box-shadow: 
+        inset 3px 3px 6px #bebebe,
+        inset -3px -3px 6px #ffffff;
+}
+
+.custom-checkbox input[type="checkbox"] {
+  display: none;
+}
+
+.custom-checkbox .checkmark {
+    height: 20px;
+    width: 20px;
+    background-color: #e0e5ec;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 
+        inset 3px 3px 6px #bebebe,
+        inset -3px -3px 6px #ffffff;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+
+.custom-checkbox input:checked + .checkmark::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+.custom-checkbox input:checked + .checkmark {
+  background-color: #68ef4a; 
+  box-shadow: 
+    3px 3px 6px #bebebe,
+    -3px -3px 6px #ffffff;
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <section>
+        <div class="hero">
+            <div class="hero-container">
+                <h1 class="hero-heading">Task Manager</h1>
+                <p class="hero-text">your daily task maneger</p>
+            </div>
+            <div class="progress-grid">
+                <div class="total">
+                    <h2 class="total-heading">0</h2>
+                    <p class="total-count">Total</p>
+                </div>
+                <div class="completed">
+                    <h2 class="completed-heading">0</h2>
+                    <p class="completed-count">Completed</p>
+                </div>
+                <div class="pending">
+                    <h2 class="pending-heading">0</h2>
+                    <p class="pending-count">Pending</p>
+                </div>
+            </div>
+            <div class="todo-container">
+                <form class="todo-form">
+                    <input type="text" class="todo-input" placeholder="Add a new task...">
+                    <button type="button" class="todo-button">Add</button>
+                </form>
+                <ul class="todo-list">
+                    <!-- List items will be dynamically added here -->
+                </ul>
+            </div>
+        </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
