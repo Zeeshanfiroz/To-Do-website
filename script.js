@@ -1,67 +1,87 @@
+const STORAGE_KEY = 'task-manager.tasks.v1';
+const form = document.querySelector('.todo-form');
+const taskInput = document.querySelector('.todo-input');
 const addButton = document.querySelector('.todo-button');
-let tasks = [];
-let taskIdCount = 0;
-function addTask() {
-    const taskInput = document.querySelector('.todo-input');
-    const taskText = taskInput.value.trim();
+const todoList = document.querySelector('.todo-list');
 
-    if (taskText === '') {
-        return;
+function loadTasks() {
+    try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        return Array.isArray(data) ? data.filter(task => task && Number.isSafeInteger(task.id) && typeof task.text === 'string' && typeof task.completed === 'boolean') : [];
+    } catch {
+        return [];
     }
+}
+let tasks = loadTasks();
+let taskIdCount = tasks.reduce((max, task) => Math.max(max, task.id), -1) + 1;
 
-    const task = {
-        id: taskIdCount++,
-        text: taskText,
-        completed: false
-    };
+function refresh() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    } catch {
+        // Keep the app usable when browser storage is unavailable.
+    }
+    renderTasks();
+    updateStats();
+}
 
-    tasks.push(task);
+function addTask() {
+    const text = taskInput.value.trim();
+    if (!text) return;
+    tasks.push({ id: taskIdCount++, text, completed: false });
     taskInput.value = '';
-    renderTasks();
-    updateStats();
+    refresh();
+    taskInput.focus();
 }
-function deleteTask(taskId) {
-    tasks = tasks.filter(task => task.id !== taskId);
-    renderTasks();
-    updateStats();
+function deleteTask(id) {
+    tasks = tasks.filter(task => task.id !== id);
+    refresh();
 }
-function toggleTask(taskId) {
-    const task = tasks.find(t => t.id === taskId);
+function toggleTask(id) {
+    const task = tasks.find(item => item.id === id);
     if (task) {
         task.completed = !task.completed;
-        renderTasks();
-        updateStats();
+        refresh();
     }
 }
 function renderTasks() {
-    const todoList = document.querySelector('.todo-list');
-    todoList.innerHTML = tasks.map(task => `
-        <div class="todo-item ${task.completed ? 'completed' : ''}">
-            <label class="custom-checkbox">
-                <input type="checkbox" ${task.completed ? 'checked' : ''} 
-                       onchange="toggleTask(${task.id})">
-                <span class="checkmark"></span>
-            </label>
-            <span class="todo-text">${task.text}</span>
-            <button class="delete-btn" onclick="deleteTask(${task.id})">Delete</button>
-        </div>
-    `).join('');
+    todoList.replaceChildren();
+    for (const task of tasks) {
+        const item = document.createElement('li');
+        item.className = 'todo-item' + (task.completed ? ' completed' : '');
+        const label = document.createElement('label');
+        label.className = 'custom-checkbox';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = task.completed;
+        checkbox.setAttribute('aria-label', 'Mark ' + task.text + ' complete');
+        checkbox.addEventListener('change', () => toggleTask(task.id));
+        const checkmark = document.createElement('span');
+        checkmark.className = 'checkmark';
+        label.append(checkbox, checkmark);
+        const title = document.createElement('span');
+        title.className = 'todo-text';
+        title.textContent = task.text;
+        const remove = document.createElement('button');
+        remove.className = 'delete-btn';
+        remove.type = 'button';
+        remove.textContent = 'Delete';
+        remove.setAttribute('aria-label', 'Delete ' + task.text);
+        remove.addEventListener('click', () => deleteTask(task.id));
+        item.append(label, title, remove);
+        todoList.append(item);
+    }
 }
 function updateStats() {
-    const total = tasks.length;
     const completed = tasks.filter(task => task.completed).length;
-    const pending = total - completed;
-
-    document.querySelector('.total-heading').textContent = total;
+    document.querySelector('.total-heading').textContent = tasks.length;
     document.querySelector('.completed-heading').textContent = completed;
-    document.querySelector('.pending-heading').textContent = pending;
+    document.querySelector('.pending-heading').textContent = tasks.length - completed;
 }
 renderTasks();
 updateStats();
 addButton.addEventListener('click', addTask);
-document.querySelector('.todo-input').addEventListener('keypress', function (e) {
-    if (e.key === 'Enter') {
-        e.preventDefault();
-        addTask();
-    }
+form.addEventListener('submit', event => {
+    event.preventDefault();
+    addTask();
 });
